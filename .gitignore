@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments & caches
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & local artifacts
+.env
+*.mp3
+*.m4b
+*.epub
+!.github/

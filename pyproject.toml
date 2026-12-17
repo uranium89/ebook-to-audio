@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ebook-to-audio"
+version = "0.1.0"
+description = "Convert EPUB ebooks into single merged MP3 audiobooks using Azure Cognitive Services Speech SDK."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "azure-cognitiveservices-speech>=1.40.0",
+    "beautifulsoup4>=4.12.0",
+    "ebooklib>=0.18",
+    "lxml>=5.0.0",
+    "markdown-it-py>=3.0.0",
+    "mutagen>=1.47.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+    "typer>=0.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+ebook-to-audio = "ebook_to_audio.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ebook_to_audio"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::UserWarning:ebooklib",
+    "ignore::FutureWarning:ebooklib",
+]

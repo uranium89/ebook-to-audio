@@ -16,5 +16,4 @@ build/
 .env
 *.mp3
 *.m4b
-*.epub
 !.github/
